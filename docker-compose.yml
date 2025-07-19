@@ -1,0 +1,22 @@
+services:
+  obsidian:
+    build:
+      context: .
+      dockerfile: Dockerfile.arm64
+    container_name: obsidian-remote
+    restart: always
+    ports:
+      - 8081:8080
+    volumes:
+      - /home/tylerhou/code/notes:/vaults
+      - ./config:/config
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Los_Angeles
+      - DOCKER_MODS=linuxserver/mods:universal-git
+      - CUSTOM_PORT="8080"
+      - CUSTOM_HTTPS_PORT="8443"
+      - CUSTOM_USER=""
+      - PASSWORD=""
+      - SUBFOLDER=""
